@@ -1,0 +1,21 @@
+[package]
+name = "comb-check"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+license = "MIT OR Apache-2.0"
+description = "Refuse a combinational loop on a scalar netlist and name the wire that closes it."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/comb-check"
+homepage = "https://github.com/SuperInstance/comb-check"
+keywords = ["verilog", "netlist", "combinational", "hdl"]
+categories = ["hardware-support"]
+
+[lib]
+name = "comb_check"
+path = "src/lib.rs"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
