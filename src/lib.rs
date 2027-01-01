@@ -258,10 +258,7 @@ mod tests {
     fn register_break_in_a_cycle_passes() {
         let design = Netlist {
             module: "reg_break".into(),
-            ports: vec![
-                port("clk", Direction::Input),
-                port("q", Direction::Output),
-            ],
+            ports: vec![port("clk", Direction::Input), port("q", Direction::Output)],
             gates: vec![gate("not", &["q"], "d")],
             registers: vec![Register {
                 d: "d".into(),
