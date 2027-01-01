@@ -1,6 +1,6 @@
 [package]
 name = "comb-check"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.77"
 license = "MIT OR Apache-2.0"
@@ -8,6 +8,7 @@ description = "Refuse a combinational loop on a scalar netlist and name the wire
 readme = "README.md"
 repository = "https://github.com/SuperInstance/comb-check"
 homepage = "https://github.com/SuperInstance/comb-check"
+documentation = "https://docs.rs/comb-check"
 keywords = ["verilog", "netlist", "combinational", "hdl"]
 categories = ["hardware-support"]
 

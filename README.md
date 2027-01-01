@@ -1,10 +1,16 @@
 # comb-check
 
+[Source](https://github.com/SuperInstance/comb-check) · [API docs](https://docs.rs/comb-check) · [crates.io](https://crates.io/crates/comb-check)
+
 `comb-check` reads a scalar netlist of ports, gates, and registers and refuses a combinational loop. On refusal it names one wire that closes the loop. It does not emit Verilog.
 
 This is an independent crate. It does not compile Prolog, does not run a simulator, and does not change another compiler's scalar contract. A legal netlist is not a timing proof. A loop refusal is not a claim that Icarus would have rejected the loop.
 
 ## Install
+
+```sh
+cargo add comb-check
+```
 
 The library name is `comb_check`. The crate is independent.
 
@@ -61,6 +67,12 @@ Clock or reset declared as an output, a combinational internal clock, an unused 
 3. Treat a register in the cycle as a break. Do not report that path as a combinational loop.
 4. Do not treat a pass as a timing proof, and do not treat a refusal as an Icarus reject.
 5. Read [docs/guide.md](docs/guide.md) for the walk and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`guard-verilog`](https://crates.io/crates/guard-verilog): emits loop-free gates from a checked rule
+- [`prolog-hdl`](https://crates.io/crates/prolog-hdl): compiles gates and registers, and does not refuse loops
+- [`vcd-facts`](https://crates.io/crates/vcd-facts): reads what a simulator recorded
 
 ## License
 
