@@ -56,10 +56,7 @@ fn self_loop_not_y_to_y_fails_and_names_y() {
 fn and_self_loop_fails_and_names_y() {
     let design = Netlist {
         module: "and_loop".into(),
-        ports: vec![
-            port("a", Direction::Input),
-            port("y", Direction::Output),
-        ],
+        ports: vec![port("a", Direction::Input), port("y", Direction::Output)],
         gates: vec![gate("and", &["a", "y"], "y")],
         registers: vec![],
     };
@@ -71,14 +68,8 @@ fn and_self_loop_fails_and_names_y() {
 fn two_gate_cycle_fails_and_names_a_wire_on_the_cycle() {
     let design = Netlist {
         module: "two_gate_loop".into(),
-        ports: vec![
-            port("a", Direction::Input),
-            port("y", Direction::Output),
-        ],
-        gates: vec![
-            gate("xor", &["a", "y"], "n"),
-            gate("not", &["n"], "y"),
-        ],
+        ports: vec![port("a", Direction::Input), port("y", Direction::Output)],
+        gates: vec![gate("xor", &["a", "y"], "n"), gate("not", &["n"], "y")],
         registers: vec![],
     };
     let err = check_loops(&design).expect_err("two-gate cycle must fail");
@@ -95,10 +86,7 @@ fn register_break_in_a_cycle_passes() {
     // The cycle goes through the register, so it is not a combinational loop.
     let design = Netlist {
         module: "reg_break".into(),
-        ports: vec![
-            port("clk", Direction::Input),
-            port("q", Direction::Output),
-        ],
+        ports: vec![port("clk", Direction::Input), port("q", Direction::Output)],
         gates: vec![gate("not", &["q"], "d")],
         registers: vec![Register {
             d: "d".into(),
@@ -139,10 +127,7 @@ fn combinational_cycle_beside_a_register_still_fails() {
             port("q", Direction::Output),
             port("y", Direction::Output),
         ],
-        gates: vec![
-            gate("not", &["y"], "y"),
-            gate("not", &["q"], "d"),
-        ],
+        gates: vec![gate("not", &["y"], "y"), gate("not", &["q"], "d")],
         registers: vec![Register {
             d: "d".into(),
             q: "q".into(),
