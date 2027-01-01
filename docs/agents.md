@@ -32,6 +32,10 @@ On failure, emit no Verilog. This crate never emits Verilog.
 - The crate does not compile Prolog, does not run Icarus, and does not change `prolog-hdl`.
 - Combinational loops stay legal in `prolog-hdl` because Icarus accepts them. This crate is the separate refusal.
 
+## Does not prove
+
+A pass does not prove setup or hold timing, that the netlist is the intended circuit, or that a board was wired to those names.
+
 ## Out of scope
 
 Verilog emission, Prolog compile, proof replay, setup and hold timing, clock-as-output checks, combinational internal clocks, unused wide inputs, input-only modules, and any claim that a matching Icarus run is a board measurement.
